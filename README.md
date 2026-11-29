@@ -1,4 +1,4 @@
-<!-- アプリのバージョン / App version: 1.25.0  -->
+<!-- アプリのバージョン / App version: 1.26.0  -->
 <h1 align="center">PTNGViewer</h1>
 
 <p align="center">
@@ -41,7 +41,8 @@
 | ⌨️ | **自由度の高いキー設定** | キーやマウスの操作に、好きな機能を割り当てられます |
 | 🎞️ | **スライドショー** | 画像を自動で順に表示します |
 | 🗂️ | **本棚** | お気に入りのフォルダを保存して、すぐに開けます |
-| 🖼️ | **サムネイル表示** | 本棚とツリーで、フォルダや書庫の表紙（最初の画像）をサムネイルで表示します |
+| 🖼️ | **サムネイル表示** | 本棚とツリーで、フォルダや書庫の表紙（最初の画像）をサムネイルで表示します。表示するサブフォルダの深さや、サムネイルにする画像も選べます |
+| 📂 | **ファイルブラウザ** | フォルダや書庫を、大きなサムネイルと名前で一覧表示します。表示名の編集（実際のファイル名は変わりません）や、表示しない項目の設定もできます |
 | 🔖 | **しおり** | 読みかけの場所を保存できます |
 | 🧭 | **前回の続きから再開** | 前に読んでいたページから始められます |
 | 🪟 | **パネルのタブを自由に配置** | 左右のパネルのタブを入れ替えて、自分の使いやすい形にできます |
@@ -114,6 +115,18 @@
   <img src="images/thumbnails.png" alt="本棚のサムネイル表示" width="400">
 </p>
 
+### 📂 ファイルブラウザ
+
+ツールバーのアイコンで、画像を表示する領域に、ファイルブラウザを開きます。フォルダや書庫を、大きなサムネイルと名前で一覧表示します。本棚やツリーで開いている階層に合わせて表示され、選んだ書庫やフォルダは、今までの画面で開きます。
+
+- 表示名を編集できます。アプリの中だけの名前で、実際のファイル名は変わりません。最初は元のファイル名で表示され、いつでも元に戻せます。
+- 不要なフォルダや書庫は、「表示しない」に設定できます。
+- 右クリックの「サムネイルを変更…」で、サムネイルにする画像を選べます。
+
+<p align="center">
+  <img src="images/filebrowser.png" alt="ファイルブラウザ" width="860">
+</p>
+
 ## 📦 対応している形式
 
 > [!NOTE]
@@ -166,16 +179,16 @@ sudo flatpak install PTNGViewer io.github.rurihari.PTNGViewer
 - **tar.gz**: 展開して、`PTNGViewer`（起動用のスクリプト）を実行します。足りないライブラリがあれば、案内が出て、その場でインストールできます。手動で入れるなら、`sh install-deps.sh`（画像形式の部品も入れるなら `--all`）。
 - **AppImage / Flatpak**: 必要なものを含んでいるので、追加のインストールは要りません。
 
-※ 以下は、最新の版（1.25.0）の例です。別のバージョンを入れたいときは、ファイル名の版の数字だけを書き換えてください。
+※ 以下は、最新の版（1.26.0）の例です。別のバージョンを入れたいときは、ファイル名の版の数字だけを書き換えてください。
 
 ```bash
 # Flatpak (.flatpak ファイル)
-flatpak install --user PTNGViewer-1.25.0.flatpak
+flatpak install --user PTNGViewer-1.26.0.flatpak
 flatpak run io.github.rurihari.PTNGViewer
 
 # AppImage
-chmod +x PTNGViewer-1.25.0-x86_64.AppImage
-./PTNGViewer-1.25.0-x86_64.AppImage
+chmod +x PTNGViewer-1.26.0-x86_64.AppImage
+./PTNGViewer-1.26.0-x86_64.AppImage
 ```
 
 アプリの中の **ヘルプ → マニュアル** に、使いかたとプラグインの作りかたがあります。
@@ -212,7 +225,8 @@ Read images from folders and archives (ZIP, RAR, 7-Zip and more) comfortably, as
 | ⌨️ | **Highly customizable key bindings** | Assign any action to keys and mouse operations |
 | 🎞️ | **Slideshow** | Show images automatically, one after another |
 | 🗂️ | **Bookshelf** | Save your favorite folders and open them quickly |
-| 🖼️ | **Thumbnails** | See the cover (first image) of folders and archives as thumbnails in the Bookshelf and Tree |
+| 🖼️ | **Thumbnails** | See the cover (first image) of folders and archives as thumbnails in the Bookshelf and Tree. You can also choose how deep the subfolders are searched and which image is used |
+| 📂 | **File browser** | List folders and archives with large thumbnails and names. Edit display names (the actual file names never change) and hide the items you do not need |
 | 🔖 | **Bookmarks** | Save the place where you stopped reading |
 | 🧭 | **Resume where you left off** | Start again from the page you were reading |
 | 🪟 | **Freely arranged panel tabs** | Rearrange the tabs of the left and right panels |
@@ -285,6 +299,18 @@ The Bookshelf and Tree show the cover (first image) of folders and archives as t
   <img src="images/thumbnails.png" alt="Thumbnails in the Bookshelf" width="400">
 </p>
 
+### 📂 File browser
+
+Open the file browser from the toolbar icon. It uses the image area to list folders and archives with large thumbnails and names. It follows the folder open in the Bookshelf or Tree, and the archive or folder you choose opens in the usual view.
+
+- Edit the display names. They are used only inside the app, and the actual file names never change. The original file name is shown at first and can be restored at any time.
+- Hide the folders and archives you do not need.
+- Choose the image used as the thumbnail from "Change Thumbnail…" in the right-click menu.
+
+<p align="center">
+  <img src="images/filebrowser.png" alt="File browser" width="860">
+</p>
+
 ## 📦 Supported formats
 
 > [!NOTE]
@@ -337,16 +363,16 @@ Get the file in the format you prefer from the [**Releases page**](https://githu
 - **tar.gz**: extract it and run `PTNGViewer` (a launcher script). If libraries are missing, it tells you and offers to install them. To install manually, run `sh install-deps.sh` (add `--all` for image-format components).
 - **AppImage / Flatpak**: they already include what they need, so nothing extra has to be installed.
 
-The examples below use the latest version (1.25.0). To install a different version, just change the version number in the file name.
+The examples below use the latest version (1.26.0). To install a different version, just change the version number in the file name.
 
 ```bash
 # Flatpak (.flatpak file)
-flatpak install --user PTNGViewer-1.25.0.flatpak
+flatpak install --user PTNGViewer-1.26.0.flatpak
 flatpak run io.github.rurihari.PTNGViewer
 
 # AppImage
-chmod +x PTNGViewer-1.25.0-x86_64.AppImage
-./PTNGViewer-1.25.0-x86_64.AppImage
+chmod +x PTNGViewer-1.26.0-x86_64.AppImage
+./PTNGViewer-1.26.0-x86_64.AppImage
 ```
 
 Inside the app, **Help → Manual** explains how to use it and how to write plugins.
